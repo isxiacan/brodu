@@ -60,9 +60,15 @@ class App {
         });
 
         // 保存按钮
-        document.getElementById('save-btn').addEventListener('click', () => {
-            this.saveTransaction();
-        });
+        const saveBtn = document.getElementById('save-btn');
+        if (saveBtn) {
+            saveBtn.addEventListener('click', () => {
+                console.log('Save button clicked');
+                this.saveTransaction();
+            });
+        } else {
+            console.error('Save button not found');
+        }
 
         // 统计周期切换
         document.getElementById('stats-period').addEventListener('change', () => {
@@ -223,6 +229,16 @@ class App {
             
             categoryTags.appendChild(tag);
         });
+        
+        // 如果有分类，默认选中第一个
+        if (typeCategories.length > 0) {
+            setTimeout(() => {
+                const firstTag = categoryTags.querySelector('.category-tag');
+                if (firstTag) {
+                    firstTag.classList.add('active');
+                }
+            }, 100);
+        }
     }
 
     // 设置日期输入为今天
@@ -236,12 +252,19 @@ class App {
         const amount = document.getElementById('amount').value;
         const selectedCategory = document.querySelector('.category-tag.active');
         const category = selectedCategory ? selectedCategory.dataset.category : '';
-        const tags = document.getElementById('tags').value;
         const date = document.getElementById('date').value;
         const note = document.getElementById('note').value;
 
-        if (!amount || !category || !date) {
-            alert('请填写必填字段');
+        if (!amount) {
+            alert('请填写金额');
+            return;
+        }
+        if (!category) {
+            alert('请选择分类');
+            return;
+        }
+        if (!date) {
+            alert('请选择日期');
             return;
         }
 
@@ -249,7 +272,7 @@ class App {
             type: this.currentType,
             amount: parseFloat(amount),
             category,
-            tags: tags.split(',').map(tag => tag.trim()).filter(tag => tag),
+            tags: [],
             date,
             note
         };
@@ -294,7 +317,6 @@ class App {
         document.querySelectorAll('.category-tag').forEach(tag => {
             tag.classList.remove('active');
         });
-        document.getElementById('tags').value = '';
         this.setupDateInput();
         document.getElementById('note').value = '';
     }
