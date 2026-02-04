@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Better Life - 记账工具</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/ios-theme.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- iOS风格导航栏 -->
+    <header class="ios-header">
+        <h1 class="header-title">Better Life</h1>
+        <div class="settings-dropdown">
+            <button class="header-btn" id="settings-btn">⚙️</button>
+            <div class="dropdown-menu" id="settings-menu">
+                <a href="#" class="dropdown-item" data-action="language">
+                    <span class="dropdown-icon">🌐</span>
+                    <span class="dropdown-text">语言设置</span>
+                </a>
+                <a href="#" class="dropdown-item" data-action="theme">
+                    <span class="dropdown-icon">🎨</span>
+                    <span class="dropdown-text">主题设置</span>
+                </a>
+                <a href="#" class="dropdown-item" data-action="categories">
+                    <span class="dropdown-icon">📁</span>
+                    <span class="dropdown-text">分类管理</span>
+                </a>
+                <a href="#" class="dropdown-item" data-action="export">
+                    <span class="dropdown-icon">📤</span>
+                    <span class="dropdown-text">导出数据</span>
+                </a>
+                <a href="#" class="dropdown-item danger" data-action="clear">
+                    <span class="dropdown-icon">🗑️</span>
+                    <span class="dropdown-text">清空数据</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区域 -->
+    <main class="main-content">
+        <!-- 标签页导航 -->
+        <div class="tab-nav">
+            <button class="tab-btn active" data-tab="record">记录</button>
+            <button class="tab-btn" data-tab="stats">统计</button>
+            <button class="tab-btn" data-tab="history">历史</button>
+        </div>
+
+        <!-- 记录标签页 -->
+        <div class="tab-content active" id="record-tab">
+            <div class="record-form">
+                <div class="form-group">
+                    <label>类型</label>
+                    <div class="type-buttons">
+                        <button class="type-btn income active">收入</button>
+                        <button class="type-btn expense">支出</button>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>金额</label>
+                    <input type="number" id="amount" placeholder="0.00" step="0.01" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>分类</label>
+                    <div class="category-tags" id="category-tags">
+                        <!-- 分类标签将通过JS动态添加 -->
+                    </div>
+                </div>
+                
+
+                
+                <div class="form-group">
+                    <label>日期</label>
+                    <input type="date" id="date" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>备注</label>
+                    <textarea id="note" placeholder="添加备注"></textarea>
+                </div>
+                
+                <button class="primary-btn" id="save-btn">保存</button>
+            </div>
+        </div>
+
+        <!-- 统计标签页 -->
+        <div class="tab-content" id="stats-tab">
+            <div class="stats-header">
+                <h2>收支统计</h2>
+                <select id="stats-period">
+                    <option value="day">今日</option>
+                    <option value="week" selected>本周</option>
+                    <option value="month">本月</option>
+                    <option value="quarter">本季度</option>
+                </select>
+            </div>
+            
+            <div class="stats-summary">
+                <div class="summary-card income">
+                    <h3>总收入</h3>
+                    <p class="amount" id="total-income">¥0.00</p>
+                </div>
+                <div class="summary-card expense">
+                    <h3>总支出</h3>
+                    <p class="amount" id="total-expense">¥0.00</p>
+                </div>
+                <div class="summary-card balance">
+                    <h3>结余</h3>
+                    <p class="amount" id="balance">¥0.00</p>
+                </div>
+            </div>
+            
+            <div class="chart-container">
+                <h3>支出分类</h3>
+                <canvas id="category-chart"></canvas>
+            </div>
+            
+            <div class="chart-container">
+                <h3>收支趋势</h3>
+                <canvas id="trend-chart"></canvas>
+            </div>
+        </div>
+
+        <!-- 历史标签页 -->
+        <div class="tab-content" id="history-tab">
+            <div class="history-header">
+                <h2>交易历史</h2>
+                <input type="text" id="search" placeholder="搜索交易">
+            </div>
+            
+            <div class="transaction-list" id="transaction-list">
+                <!-- 交易记录将通过JS动态添加 -->
+            </div>
+        </div>
+    </main>
+
+    <!-- 设置页面 (默认隐藏) -->
+    <div class="settings-page" id="settings-page">
+        <div class="settings-header">
+            <button class="back-btn" id="back-btn">← 返回</button>
+            <h2>设置</h2>
+        </div>
+        
+        <div class="settings-content">
+            <div class="setting-item">
+                <label>语言</label>
+                <select id="language">
+                    <option value="zh-CN" selected>中文</option>
+                    <option value="en-US">English</option>
+                </select>
+            </div>
+            
+            <div class="setting-item">
+                <label>主题</label>
+                <div class="theme-buttons">
+                    <button class="theme-btn light active">白天</button>
+                    <button class="theme-btn dark">黑夜</button>
+                </div>
+            </div>
+            
+            <div class="setting-item">
+                <label>分类管理</label>
+                <button class="secondary-btn" id="manage-categories">管理分类</button>
+            </div>
+            
+            <div class="setting-item">
+                <label>数据管理</label>
+                <button class="secondary-btn" id="export-data">导出数据</button>
+                <button class="secondary-btn danger" id="clear-data">清空数据</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 分类管理页面 (默认隐藏) -->
+    <div class="category-page" id="category-page">
+        <div class="settings-header">
+            <button class="back-btn" id="back-from-category">← 返回</button>
+            <h2>分类管理</h2>
+        </div>
+        
+        <div class="category-content">
+            <h3>默认分类</h3>
+            <div class="category-list" id="default-categories">
+                <!-- 默认分类将通过JS动态添加 -->
+            </div>
+            
+            <h3>自定义分类</h3>
+            <div class="category-list" id="custom-categories">
+                <!-- 自定义分类将通过JS动态添加 -->
+            </div>
+            
+            <div class="add-category">
+                <input type="text" id="new-category" placeholder="输入新分类名称">
+                <button class="primary-btn" id="add-category-btn">添加</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 确认对话框 (默认隐藏) -->
+    <div class="modal" id="confirm-modal">
+        <div class="modal-content">
+            <h3 id="modal-title">确认操作</h3>
+            <p id="modal-message">你确定要执行此操作吗？</p>
+            <div class="modal-buttons">
+                <button class="secondary-btn" id="cancel-btn">取消</button>
+                <button class="primary-btn danger" id="confirm-btn">确认</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

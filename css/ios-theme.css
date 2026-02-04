@@ -1,0 +1,402 @@
+/* iOS风格主题配置 */
+
+/* 颜色变量 */
+:root {
+    /* 主色调 */
+    --ios-primary: #007AFF;
+    --ios-secondary: #34C759;
+    --ios-danger: #FF3B30;
+    --ios-warning: #FF9500;
+    --ios-info: #5AC8FA;
+    
+    /* 中性色 */
+    --ios-light: #F2F2F7;
+    --ios-dark: #1C1C1E;
+    --ios-background: #F2F2F7;
+    --ios-text: #000000;
+    --ios-text-secondary: #8E8E93;
+    
+    /* 边框和阴影 */
+    --ios-border: #E5E5EA;
+    --ios-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    --ios-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.1);
+    
+    /* 字体 */
+    --ios-font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif;
+    
+    /* 字体大小 */
+    --ios-font-size-small: 12px;
+    --ios-font-size-medium: 14px;
+    --ios-font-size-large: 16px;
+    --ios-font-size-xlarge: 18px;
+    --ios-font-size-xxlarge: 20px;
+    
+    /* 字体权重 */
+    --ios-font-weight-regular: 400;
+    --ios-font-weight-medium: 500;
+    --ios-font-weight-semibold: 600;
+    --ios-font-weight-bold: 700;
+    
+    /* 间距 */
+    --ios-spacing-xs: 4px;
+    --ios-spacing-sm: 8px;
+    --ios-spacing-md: 12px;
+    --ios-spacing-lg: 16px;
+    --ios-spacing-xl: 24px;
+    
+    /* 圆角 */
+    --ios-radius-sm: 8px;
+    --ios-radius-md: 12px;
+    --ios-radius-lg: 16px;
+    
+    /* 过渡效果 */
+    --ios-transition: all 0.2s ease;
+}
+
+/* 黑夜模式颜色变量 */
+body.dark-mode {
+    --ios-background: #1C1C1E;
+    --ios-text: #F2F2F7;
+    --ios-text-secondary: #8E8E93;
+    --ios-border: #48484A;
+    --ios-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --ios-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* 应用iOS字体 */
+body {
+    font-family: var(--ios-font);
+    font-size: var(--ios-font-size-large);
+    color: var(--ios-text);
+    background-color: var(--ios-background);
+}
+
+/* iOS风格按钮基础样式 */
+.ios-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--ios-spacing-md) var(--ios-spacing-lg);
+    border-radius: var(--ios-radius-sm);
+    font-family: var(--ios-font);
+    font-size: var(--ios-font-size-large);
+    font-weight: var(--ios-font-weight-semibold);
+    cursor: pointer;
+    transition: var(--ios-transition);
+    border: none;
+    outline: none;
+}
+
+/* 主要按钮 */
+.ios-button-primary {
+    background-color: var(--ios-primary);
+    color: white;
+    box-shadow: 0 2px 4px rgba(0, 122, 255, 0.3);
+}
+
+.ios-button-primary:hover {
+    background-color: #0066CC;
+    box-shadow: 0 4px 8px rgba(0, 122, 255, 0.4);
+}
+
+.ios-button-primary:active {
+    background-color: #0055AA;
+    transform: scale(0.98);
+}
+
+/* 次要按钮 */
+.ios-button-secondary {
+    background-color: var(--ios-light);
+    color: var(--ios-text);
+}
+
+body.dark-mode .ios-button-secondary {
+    background-color: #3A3A3C;
+    color: var(--ios-text);
+}
+
+.ios-button-secondary:hover {
+    background-color: #E5E5EA;
+}
+
+body.dark-mode .ios-button-secondary:hover {
+    background-color: #48484A;
+}
+
+/* 危险按钮 */
+.ios-button-danger {
+    background-color: var(--ios-danger);
+    color: white;
+}
+
+.ios-button-danger:hover {
+    background-color: #E83024;
+}
+
+/* iOS风格卡片 */
+.ios-card {
+    background-color: white;
+    border-radius: var(--ios-radius-md);
+    padding: var(--ios-spacing-lg);
+    box-shadow: var(--ios-shadow);
+}
+
+body.dark-mode .ios-card {
+    background-color: #2C2C2E;
+}
+
+/* iOS风格输入框 */
+.ios-input {
+    width: 100%;
+    padding: var(--ios-spacing-md);
+    border: 1px solid var(--ios-border);
+    border-radius: var(--ios-radius-sm);
+    font-family: var(--ios-font);
+    font-size: var(--ios-font-size-large);
+    color: var(--ios-text);
+    background-color: white;
+    transition: var(--ios-transition);
+}
+
+body.dark-mode .ios-input {
+    background-color: #3A3A3C;
+}
+
+.ios-input:focus {
+    outline: none;
+    border-color: var(--ios-primary);
+    box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.1);
+}
+
+/* iOS风格标签 */
+.ios-label {
+    display: block;
+    font-size: var(--ios-font-size-medium);
+    font-weight: var(--ios-font-weight-medium);
+    color: var(--ios-text);
+    margin-bottom: var(--ios-spacing-sm);
+}
+
+/* iOS风格文本 */
+.ios-text {
+    font-size: var(--ios-font-size-large);
+    color: var(--ios-text);
+    line-height: 1.5;
+}
+
+.ios-text-secondary {
+    font-size: var(--ios-font-size-medium);
+    color: var(--ios-text-secondary);
+    line-height: 1.4;
+}
+
+/* iOS风格图标 */
+.ios-icon {
+    font-size: 24px;
+    color: var(--ios-primary);
+}
+
+/* iOS风格导航栏 */
+.ios-nav {
+    background-color: white;
+    padding: var(--ios-spacing-md);
+    box-shadow: var(--ios-shadow-sm);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+body.dark-mode .ios-nav {
+    background-color: #2C2C2E;
+}
+
+/* iOS风格标签页 */
+.ios-tabs {
+    display: flex;
+    background-color: white;
+    box-shadow: var(--ios-shadow-sm);
+}
+
+body.dark-mode .ios-tabs {
+    background-color: #2C2C2E;
+}
+
+.ios-tab {
+    flex: 1;
+    padding: var(--ios-spacing-lg);
+    text-align: center;
+    font-size: var(--ios-font-size-medium);
+    font-weight: var(--ios-font-weight-medium);
+    color: var(--ios-text-secondary);
+    cursor: pointer;
+    transition: var(--ios-transition);
+    position: relative;
+}
+
+.ios-tab.active {
+    color: var(--ios-primary);
+}
+
+.ios-tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 20%;
+    width: 60%;
+    height: 2px;
+    background-color: var(--ios-primary);
+}
+
+/* iOS风格列表项 */
+.ios-list-item {
+    background-color: white;
+    padding: var(--ios-spacing-lg);
+    border-bottom: 1px solid var(--ios-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+body.dark-mode .ios-list-item {
+    background-color: #2C2C2E;
+    border-bottom-color: var(--ios-border);
+}
+
+.ios-list-item:last-child {
+    border-bottom: none;
+}
+
+/* iOS风格分隔线 */
+.ios-divider {
+    height: 1px;
+    background-color: var(--ios-border);
+    margin: var(--ios-spacing-lg) 0;
+}
+
+/* iOS风格加载指示器 */
+.ios-spinner {
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--ios-border);
+    border-top: 2px solid var(--ios-primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* iOS风格模态框 */
+.ios-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.ios-modal-content {
+    background-color: white;
+    border-radius: var(--ios-radius-lg);
+    padding: var(--ios-spacing-xl);
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .ios-modal-content {
+    background-color: #2C2C2E;
+}
+
+/* iOS风格动画 */
+.ios-fade-in {
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.ios-slide-in {
+    animation: slideIn 0.3s ease-in-out;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+/* iOS风格回弹效果 */
+.ios-bounce {
+    animation: bounce 0.5s ease;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-10px);
+    }
+    60% {
+        transform: translateY(-5px);
+    }
+}
+
+/* iOS风格触摸反馈 */
+.ios-touchable {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.ios-touchable:active {
+    opacity: 0.7;
+    transform: scale(0.98);
+}
+
+/* iOS风格响应式设计 */
+@media (max-width: 768px) {
+    .ios-button {
+        padding: var(--ios-spacing-sm) var(--ios-spacing-md);
+        font-size: var(--ios-font-size-medium);
+    }
+    
+    .ios-card {
+        padding: var(--ios-spacing-md);
+    }
+    
+    .ios-input {
+        padding: var(--ios-spacing-sm);
+        font-size: var(--ios-font-size-medium);
+    }
+    
+    .ios-nav {
+        padding: var(--ios-spacing-sm);
+    }
+    
+    .ios-tab {
+        padding: var(--ios-spacing-md);
+        font-size: var(--ios-font-size-small);
+    }
+    
+    .ios-list-item {
+        padding: var(--ios-spacing-md);
+    }
+}
